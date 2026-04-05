@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans text-slate-400 bg-bg;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgba(139, 92, 246, 0.25);
+    color: #f1f5f9;
+  }
+
+  /* Thin scrollbar */
+  ::-webkit-scrollbar {
+    width: 3px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1a1f35;
+    border-radius: 2px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #8b5cf6;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply text-slate-100 font-bold;
+  }
+
+  a {
+    @apply transition-colors duration-200;
+  }
+}
+
+@layer components {
+  /* Consistent section wrapper — strict spacing */
+  .section-container {
+    @apply max-w-5xl mx-auto px-6 md:px-8;
+    padding-top: 96px;
+    padding-bottom: 96px;
+  }
+
+  /* Base card */
+  .card {
+    @apply bg-bg-elevated rounded-2xl transition-all duration-300;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+  }
+
+  .card:hover {
+    border-color: rgba(139, 92, 246, 0.15);
+    box-shadow:
+      0 4px 24px rgba(0, 0, 0, 0.4),
+      0 0 0 1px rgba(139, 92, 246, 0.08);
+  }
+
+  /* Tilt card — interactive signature element */
+  .tilt-card {
+    @apply card;
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+
+  /* Tags */
+  .tag {
+    @apply px-2.5 py-1 text-[11px] font-medium text-slate-500 rounded-md;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  /* Impact number highlight */
+  .impact-number {
+    @apply text-accent-warm font-bold;
+  }
+
+  /* Ambient gradient blob */
+  .ambient-blob {
+    @apply absolute rounded-full pointer-events-none;
+    filter: blur(120px);
+    opacity: 0.07;
+  }
+}
+
+/* Lenis smooth scroll */
+.lenis.lenis-smooth {
+  height: auto;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
